@@ -1,0 +1,22 @@
+Metro,Host,State,Population ,Foreign_Born_Pct,Trump_Vote_Pct ,Unemployment_Pct,Median_Income,Matches,Region
+Atlanta,1,Georgia,"6,482,182",14.22%,41.79%,3.44%,"$86,311",8,South
+Boston,1,Massachusetts,"5,034,221",18.36%,28.17%,3.18%,"$104,228",7,Northeast
+Dallas,1,Texas,"8,477,157",18.89%,46.18%,3.68%,"$84,124",9,South
+Houston,1,Texas,"7,904,627",23.42%,45.57%,4.25%,"$78,418",7,South
+Kansas City,1,Kansas City Metro,"2,253,579",7.29%,45.14%,3.26%,"$77,914",6,Midwest
+Los Angeles,1,California,"12,844,441",33.21%,33.78%,5.24%,"$87,782",8,West
+Miami,1,Florida,"6,391,072",40.78%,51.32%,3.12%,"$70,119",7,South
+New York/New Jersey,1,New York–New Jersey,"20,112,448",29.13%,39.46%,4.42%,"$93,612",8,Northeast
+Philadelphia,1,Pennsylvania,"6,329,118",11.47%,38.35%,4.14%,"$85,492",6,Northeast
+San Francisco Bay Area,1,California,"4,630,041",31.29%,19.46%,3.96%,"$128,364",6,West
+Seattle,1,Washington,"4,161,883",19.55%,26.39%,4.05%,"$107,314",6,West
+Charlotte,0,North Carolina,"2,938,830",11.16%,46.77%,3.62%,"$76,143",0,South
+Denver,0,Colorado,"3,092,037",11.87%,32.39%,3.76%,"$94,896",0,West
+Minneapolis,0,Minnesota,"3,790,295",10.76%,37.06%,3.11%,"$91,241",0,Midwest
+Nashville,0,Tennessee,"2,150,553",8.41%,49.53%,2.88%,"$83,219",0,South
+Phoenix,0,Arizona,"5,228,938",15.08%,49.12%,3.59%,"$79,324",0,West
+Portland,0,Oregon,"2,542,282",13.24%,31.78%,4.19%,"$85,823",0,West
+San Diego,0,California,"3,282,248",23.06%,41.48%,4.47%,"$96,511",0,West
+Tampa,0,Florida,"3,418,895",13.88%,50.62%,3.48%,"$69,422",0,South 
+Austin,0,Texas,"2,620,945",15.38%,36.22%,3.45%,"$94,682",0,South 
+Columbus,0,Ohio,"2,225,377",9.77%,43.68%,3.51%,"$79,531",0,Midwest
