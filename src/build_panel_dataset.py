@@ -5,7 +5,13 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-TRENDS_DIR = PROJECT_ROOT / "data" / "raw" / "google_trends"
+TRENDS_DIR = (
+    PROJECT_ROOT
+    / "data"
+    / "raw"
+    / "google_trends_2026_update"
+    / "host"
+)
 CHARACTERISTICS_PATH = (
     PROJECT_ROOT / "data" / "processed" / "metro_characteristics_clean.csv"
 )
