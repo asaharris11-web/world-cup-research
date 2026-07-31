@@ -1,0 +1,25 @@
+research_metro,google_dma,status,rows,first_date,last_date,timeframe,output_file,error
+Atlanta,524,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,atlanta_weekly.csv,
+Boston,506,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,boston_weekly.csv,
+Dallas,623,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,dallas_weekly.csv,
+Houston,618,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,houston_weekly.csv,
+Kansas City,616,failed,0,,,2024-01-01 2026-07-26,kansas_city_weekly.csv,All 3 attempts failed. Last error: The request failed: Google returned a response with code 429
+Los Angeles,803,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,los_angeles_weekly.csv,
+Miami,528,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,miami_weekly.csv,
+New York/New Jersey,501,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,new_york_new_jersey_weekly.csv,
+Philadelphia,504,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,philadelphia_weekly.csv,
+San Francisco Bay Area,807,failed,0,,,2024-01-01 2026-07-26,san_francisco_bay_area_weekly.csv,All 3 attempts failed. Last error: The request failed: Google returned a response with code 429
+Seattle,819,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,seattle_weekly.csv,
+Charlotte,517,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,charlotte_weekly.csv,
+Denver,751,failed,0,,,2024-01-01 2026-07-26,denver_weekly.csv,All 3 attempts failed. Last error: The request failed: Google returned a response with code 429
+Kansas City,616,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,kansas_city_weekly.csv,
+San Francisco Bay Area,807,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,san_francisco_bay_area_weekly.csv,
+Denver,751,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,denver_weekly.csv,
+Minneapolis,613,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,minneapolis_weekly.csv,
+Nashville,659,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,nashville_weekly.csv,
+Phoenix,753,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,phoenix_weekly.csv,
+Portland,820,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,portland_weekly.csv,
+San Diego,825,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,san_diego_weekly.csv,
+Tampa,539,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,tampa_weekly.csv,
+Austin,635,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,austin_weekly.csv,
+Columbus,535,success,135,2023-12-31,2026-07-26,2024-01-01 2026-07-26,columbus_weekly.csv,

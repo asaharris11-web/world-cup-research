@@ -1,6 +1,10 @@
 from pytrends.request import TrendReq
 
-pytrends = TrendReq(hl="en-US", tz=300)
+pytrends = TrendReq(
+    hl="en-US",
+    tz=300,
+    timeout=(10, 30)
+)
 
 pytrends.build_payload(
     kw_list=["immigration"],
@@ -25,9 +29,25 @@ search_terms = [
     "New York",
     "Philadelphia",
     "San Francisco",
-    "Seattle"
+    "Seattle",
+    "Charlotte",
+    "Denver",
+    "Minneapolis",
+    "Nashville",
+    "Phoenix",
+    "Portland",
+    "San Diego",
+    "Tampa",
+    "Austin",
+    "Columbus",
 ]
 
-for term in search_terms:
-    print(f"\n--- {term} ---")
-    print(metros[metros.index.str.contains(term, case=False)])
+print(metros.head())
+print()
+print(metros.columns)
+
+metros.to_csv(
+    "data/raw/google_dma_codes.csv",
+    index=True
+)
+print(metros[metros.index.str.contains("Tampa", case=False)])

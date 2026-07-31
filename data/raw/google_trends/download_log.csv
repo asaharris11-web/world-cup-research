@@ -1,0 +1,13 @@
+research_metro,google_dma,status,rows,error
+Atlanta,524,failed,0,The request failed: Google returned a response with code 429
+Boston,506,failed,0,The request failed: Google returned a response with code 429
+Dallas,623,failed,0,The request failed: Google returned a response with code 429
+Houston,618,failed,0,The request failed: Google returned a response with code 429
+Kansas City,616,failed,0,The request failed: Google returned a response with code 429
+Los Angeles,803,failed,0,The request failed: Google returned a response with code 429
+Miami,528,failed,0,The request failed: Google returned a response with code 429
+New York/New Jersey,501,failed,0,The request failed: Google returned a response with code 429
+Philadelphia,504,failed,0,The request failed: Google returned a response with code 429
+San Francisco Bay Area,807,failed,0,The request failed: Google returned a response with code 429
+Seattle,819,failed,0,The request failed: Google returned a response with code 429
+Charlotte,517,failed,0,The request failed: Google returned a response with code 429
