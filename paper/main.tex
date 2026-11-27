@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small, labelfont=bf}
+\setlist{itemsep=2pt, topsep=4pt}
+\graphicspath{{figures/}}
+
+\title{World Cup Hosting and Immigration Search Attention:\\
+\large Evidence from a Metro-Level Difference-in-Differences Design}
+\author{Asa Harris\\
+\small Department of Economics, North Carolina State University}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+I find no statistically significant change in immigration-related Google search
+attention in U.S.\ 2026 FIFA World Cup host metros relative to matched non-host
+metros. Using a weekly Google Trends panel for 21 metropolitan areas (11 hosts,
+10 controls) from January 2024 through July 2026, a two-way fixed effects
+difference-in-differences model estimates that hosting raised a four-term
+immigration attention index by 0.38 points (SE 0.39, $p = 0.33$; 95\% CI
+$-0.39$ to $1.15$), roughly 4\% of the pre-tournament mean. Placebo tests at
+false treatment dates in June 2024 and June 2025 return small, insignificant
+estimates, supporting the parallel trends assumption. The data rule out large
+effects but cannot rule out a modest one.
+\end{abstract}
+
+\section{Research Question}
+
+Did hosting 2026 World Cup matches change how much residents of host metros
+searched for immigration-related topics?
+
+The 2026 tournament ran from June 11 to July 19, 2026, across 11 U.S.\ host
+metros, plus venues in Canada and Mexico. It brought a surge of international
+visitors at a time when immigration enforcement and border policy were
+prominent in national news. Two mechanisms predict opposite effects. Exposure
+to international fans could raise the local salience of immigration through
+coverage of visa rules, enforcement near venues, and visible diversity.
+Alternatively, the tournament could crowd out political attention as sports
+coverage takes up local media and search time.
+
+Google search data offer a cheap, high-frequency, metro-level measure of public
+attention. They capture what people actively look for rather than what they
+report in surveys. This project asks whether that measure moved differently in
+host metros once the tournament began.
+
+\section{Data}
+
+The panel contains 2,835 metro-week observations: 21 Nielsen designated market
+areas (DMAs) observed for 135 weeks, from the week of December 31, 2023 through
+July 26, 2026.
+
+\paragraph{Outcome.} Weekly Google Trends interest for four terms, pulled
+separately for each DMA with \texttt{pytrends}: ``immigration,'' ``illegal
+immigration,'' ``border security,'' and ``deportation.'' The immigration
+attention index is the simple average of the four, on Google's 0--100 scale.
+Google rescales each DMA's series relative to its own peak, so levels are not
+comparable across metros; metro fixed effects absorb that difference.
+
+\begin{table}[htbp]
+\centering
+\caption{Search terms in the attention index}
+\label{tab:terms}
+\begin{tabular}{lcc}
+\toprule
+Term & Mean value & Share of weeks at zero \\
+\midrule
+immigration         & 35.8 & 0\%  \\
+deportation         & 3.8  & 30\% \\
+illegal immigration & 0.5  & 74\% \\
+border security     & 0.2  & 86\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The index is driven mostly by ``immigration'' and ``deportation''; the two
+narrower terms usually fall below Google's reporting threshold at the metro
+level (Table~\ref{tab:terms}).
+
+\paragraph{Treatment group (11 host metros).} Atlanta, Boston, Dallas, Houston,
+Kansas City, Los Angeles, Miami, New York/New Jersey, Philadelphia, San
+Francisco Bay Area, Seattle.
+
+\paragraph{Control group (10 metros).} Austin, Charlotte, Columbus, Denver,
+Minneapolis, Nashville, Phoenix, Portland, San Diego, Tampa.
+
+\paragraph{Metro characteristics.} Population, foreign-born share, Trump vote
+share, unemployment rate, and median household income, used to select controls.
+
+\section{Method}
+
+The main specification is a two-way fixed effects difference-in-differences
+regression:
+\begin{equation}
+Y_{mt} = \beta \, (\text{Host}_m \times \text{Post}_t) + \alpha_m + \gamma_t + \varepsilon_{mt},
+\label{eq:did}
+\end{equation}
+where $Y_{mt}$ is the immigration attention index for metro $m$ in week $t$,
+$\text{Host}_m$ equals 1 for the 11 host metros, and $\text{Post}_t$ equals 1
+for weeks on or after June 11, 2026, giving seven post-treatment weeks. Metro
+fixed effects $\alpha_m$ absorb each market's baseline level and Google's
+per-DMA scaling. Week fixed effects $\gamma_t$ absorb national shocks that hit
+every metro at once, such as major immigration news. The coefficient $\beta$ is
+the estimated effect of hosting. Standard errors are clustered by metro.
+
+\paragraph{Choosing controls.} Non-host DMAs were matched to hosts on
+standardized log population, foreign-born share, Trump vote share,
+unemployment, log median income, and three pre-period features of the outcome:
+its mean, volatility, and trend. Candidates had to lie at least 100 miles from
+any host to limit spillover from fans traveling to nearby matches. The three
+nearest matches per host were selected, yielding 10 unique control metros.
+
+\paragraph{Identifying assumption.} Absent the tournament, host and control
+metros would have followed parallel paths in search attention. Matching on
+pre-period trends makes this more plausible, and the placebo tests in
+Section~\ref{sec:robust} test it directly.
+
+\section{Results}
+
+Hosting raised the immigration attention index by an estimated 0.38 points
+(SE 0.39, $p = 0.33$, $N = 2{,}835$), an effect not statistically different
+from zero.
+
+Before the tournament, host and control metros averaged 10.06 and 10.03 on the
+index. In the post weeks both rose, to 10.91 for hosts and 10.49 for controls.
+The model attributes the extra 0.4 points in host metros to hosting, but that
+gap is about the size of ordinary week-to-week noise. The fixed effects explain
+90\% of the variation in the index ($R^2 = 0.90$), mostly because national news
+moves every metro together.
+
+Figure~\ref{fig:trends} makes the same point. Host and control averages track
+each other closely from 2024 through mid-2026, including through large national
+spikes around the November 2024 election, late January 2025, June 2025, and
+January 2026. Nothing visibly separates them after June 11, 2026.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{host_control_trends.png}
+\caption{Average weekly immigration attention index, host vs.\ control metros.
+The dashed line marks the tournament's opening day (June 11, 2026).}
+\label{fig:trends}
+\end{figure}
+
+\subsection{Robustness}
+\label{sec:robust}
+
+\begin{table}[htbp]
+\centering
+\caption{Difference-in-differences estimates}
+\label{tab:results}
+\begin{tabular}{lcccc}
+\toprule
+Specification & Estimate & SE & $p$-value & $N$ \\
+\midrule
+Main (June 11, 2026)    & 0.380  & 0.392 & 0.33 & 2,835 \\
+Tournament weeks only   & 0.304  & 0.420 & 0.47 & 2,814 \\
+Placebo: June 2025      & $-0.278$ & 0.374 & 0.46 & 2,688 \\
+Placebo: June 2024      & $-0.211$ & 0.266 & 0.43 & 1,596 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.85\textwidth}
+\footnotesize All models include metro and week fixed effects. Standard errors
+clustered by metro (21 clusters). Placebo models use only pre-tournament data.
+\end{minipage}
+\end{table}
+
+Moving the treatment date to June 2024 or June 2025, before any World Cup,
+yields small negative and insignificant estimates, so the design does not
+produce false positives from seasonal patterns. Dropping the week after the
+final gives 0.30 ($p = 0.47$), so the result does not depend on post-tournament
+weeks (Table~\ref{tab:results}, Figure~\ref{fig:estimates}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{did_estimates.png}
+\caption{Point estimates and 95\% confidence intervals. Every interval
+includes zero.}
+\label{fig:estimates}
+\end{figure}
+
+\section{Limitations and Next Steps}
+
+The main limit is statistical power: with 21 clusters and seven post weeks, the
+design can detect only fairly large effects.
+
+\begin{itemize}
+\item \textbf{Short post-period.} Seven weeks covers the tournament itself and
+cannot show slower or lasting effects. Extending the data through December 2026
+would test persistence.
+\item \textbf{Few clusters.} Clustered standard errors are less reliable with
+21 groups. A wild cluster bootstrap would give more trustworthy $p$-values.
+\item \textbf{Noisy, sparse outcome.} Two of the four terms are zero in most
+metro-weeks, and each Google Trends pull is a sample that varies slightly
+between downloads. Averaging several pulls, or using ``immigration'' and
+``deportation'' alone, would reduce noise.
+\item \textbf{Uneven treatment.} Hosts staged different numbers of matches.
+Replacing the binary host indicator with match counts would test for a dose
+response.
+\item \textbf{Event-study view.} Week-by-week leads and lags would show whether
+any effect appears only around match days.
+\item \textbf{Spillover.} Fans and coverage cross market lines. The 100-mile
+buffer helps but does not remove national media effects, which the week fixed
+effects absorb along with any true national response.
+\end{itemize}
+
+\section{Conclusion}
+
+Hosting the 2026 World Cup did not produce a detectable change in
+immigration-related search attention in host metros. The point estimate is
+small and positive, the confidence interval includes zero, and placebo tests
+show the design does not generate effects where none should exist. A null with
+a well-defined confidence interval is still informative: it suggests large
+local shifts in immigration attention did not occur, and that national news,
+rather than local events, drives most variation in this measure.
+
+\paragraph{Replication.} Code, data, and run instructions are at\\
+\url{https://github.com/asaharris11-web/world-cup-research}.
+
+\end{document}

@@ -20,8 +20,19 @@ env/
 # Windows
 Thumbs.db
 
-# Output files
-output/
-
 # Temporary files
 *.log
+
+# Archives and stray duplicate copy of the repo
+*.zip
+*.code-workspace
+publish_to_github.bat
+world-cup-research/
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
